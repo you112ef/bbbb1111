@@ -1,0 +1,36 @@
+# Browsers that we support
+
+# Modern browsers
+last 2 versions
+> 1%
+not dead
+
+# iOS Safari
+iOS >= 9
+
+# Android Browser
+Android >= 4.4
+
+# Chrome for Android
+ChromeAndroid >= 60
+
+# Firefox for Android
+FirefoxAndroid >= 60
+
+# Samsung Internet
+Samsung >= 4
+
+# UC Browser for Android
+UCAndroid >= 11.8
+
+# Opera Mobile
+OperaMobile >= 37
+
+# BlackBerry
+BlackBerry >= 10
+
+# IE
+IE >= 11
+
+# Edge
+Edge >= 16

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة غير موجودة - Blue Badge App</title>
+    <meta name="description" content="الصفحة التي تبحث عنها غير موجودة. العودة للصفحة الرئيسية.">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <style>
+        .error-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .error-icon {
+            font-size: 8rem;
+            margin-bottom: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        .error-code {
+            font-size: 6rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .error-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .error-message {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .btn-error {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary-error {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary-error:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary-error {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary-error:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .error-suggestions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 800px;
+        }
+
+        .suggestions-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .suggestions-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .suggestion-item {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .suggestion-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .suggestion-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .suggestion-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            margin: 2rem 0;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        .search-btn {
+            padding: 0.8rem 1.5rem;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 4rem;
+            }
+            
+            .error-title {
+                font-size: 2rem;
+            }
+            
+            .error-message {
+                font-size: 1rem;
+            }
+            
+            .error-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-error {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .search-input {
+                min-width: 250px;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .suggestions-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon">🔍</div>
+        
+        <div class="error-code">404</div>
+        
+        <h1 class="error-title">الصفحة غير موجودة</h1>
+        
+        <p class="error-message">
+            عذراً، الصفحة التي تبحث عنها غير موجودة أو تم نقلها.
+            تحقق من الرابط أو استخدم البحث للعثور على ما تريد.
+        </p>
+        
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="ابحث عن الصفحة التي تريدها..." id="searchInput">
+            <button class="search-btn" onclick="performSearch()">🔍 بحث</button>
+        </div>
+        
+        <div class="error-actions">
+            <button class="btn-error btn-primary-error" onclick="goHome()">
+                🏠 العودة للرئيسية
+            </button>
+            <button class="btn-error btn-secondary-error" onclick="goBack()">
+                ⬅️ العودة للصفحة السابقة
+            </button>
+        </div>
+        
+        <div class="error-suggestions">
+            <h3 class="suggestions-title">صفحات مقترحة</h3>
+            <div class="suggestions-list">
+                <div class="suggestion-item" onclick="goToPage('/verification')">
+                    <div class="suggestion-icon">✅</div>
+                    <div class="suggestion-text">التوثيق</div>
+                </div>
+                
+                <div class="suggestion-item" onclick="goToPage('/merchant-center')">
+                    <div class="suggestion-icon">🛒</div>
+                    <div class="suggestion-text">مركز التجار</div>
+                </div>
+                
+                <div class="suggestion-item" onclick="goToPage('/documents')">
+                    <div class="suggestion-icon">📁</div>
+                    <div class="suggestion-text">الوثائق</div>
+                </div>
+                
+                <div class="suggestion-item" onclick="goToPage('/monitoring')">
+                    <div class="suggestion-icon">📊</div>
+                    <div class="suggestion-text">المراقبة</div>
+                </div>
+                
+                <div class="suggestion-item" onclick="goToPage('/temp-mail')">
+                    <div class="suggestion-icon">📧</div>
+                    <div class="suggestion-text">البريد المؤقت</div>
+                </div>
+                
+                <div class="suggestion-item" onclick="goToPage('/dns-checker')">
+                    <div class="suggestion-icon">🌐</div>
+                    <div class="suggestion-text">فاحص DNS</div>
+                </div>
+                
+                <div class="suggestion-item" onclick="goToPage('/website-optimizer')">
+                    <div class="suggestion-icon">⚡</div>
+                    <div class="suggestion-text">محسن المواقع</div>
+                </div>
+                
+                <div class="suggestion-item" onclick="goToPage('/email-generator')">
+                    <div class="suggestion-icon">✉️</div>
+                    <div class="suggestion-text">مولد الإيميلات</div>
+                </div>
+                
+                <div class="suggestion-item" onclick="goToPage('/complaint-generator')">
+                    <div class="suggestion-icon">📝</div>
+                    <div class="suggestion-text">مولد الشكاوى</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goHome() {
+            window.location.href = '/';
+        }
+
+        function goBack() {
+            if (document.referrer) {
+                window.history.back();
+            } else {
+                goHome();
+            }
+        }
+
+        function goToPage(page) {
+            window.location.href = page;
+        }
+
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            if (searchTerm) {
+                // البحث في الصفحات المتاحة
+                const pages = [
+                    { path: '/verification', name: 'التوثيق', keywords: ['توثيق', 'verification', 'حساب', 'account'] },
+                    { path: '/merchant-center', name: 'مركز التجار', keywords: ['merchant', 'تجار', 'متجر', 'store'] },
+                    { path: '/documents', name: 'الوثائق', keywords: ['وثائق', 'documents', 'ملفات', 'files'] },
+                    { path: '/monitoring', name: 'المراقبة', keywords: ['مراقبة', 'monitoring', 'إحصائيات', 'stats'] },
+                    { path: '/temp-mail', name: 'البريد المؤقت', keywords: ['بريد', 'mail', 'إيميل', 'email', 'مؤقت', 'temp'] },
+                    { path: '/dns-checker', name: 'فاحص DNS', keywords: ['dns', 'فاحص', 'checker', 'شبكة', 'network'] },
+                    { path: '/website-optimizer', name: 'محسن المواقع', keywords: ['موقع', 'website', 'محسن', 'optimizer', 'seo'] },
+                    { path: '/email-generator', name: 'مولد الإيميلات', keywords: ['مولد', 'generator', 'إيميل', 'email'] },
+                    { path: '/complaint-generator', name: 'مولد الشكاوى', keywords: ['شكوى', 'complaint', 'مولد', 'generator'] }
+                ];
+
+                const searchResults = pages.filter(page => {
+                    const searchLower = searchTerm.toLowerCase();
+                    return page.name.toLowerCase().includes(searchLower) ||
+                           page.keywords.some(keyword => keyword.toLowerCase().includes(searchLower));
+                });
+
+                if (searchResults.length > 0) {
+                    // الانتقال للصفحة الأولى في النتائج
+                    goToPage(searchResults[0].path);
+                } else {
+                    alert('لم يتم العثور على نتائج. جرب البحث بكلمات أخرى.');
+                }
+            } else {
+                alert('يرجى إدخال كلمة بحث.');
+            }
+        }
+
+        // البحث عند الضغط على Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // التركيز على حقل البحث عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            document.getElementById('searchInput').focus();
+        });
+
+        // إضافة تأثيرات بصرية للصفحات المقترحة
+        document.querySelectorAll('.suggestion-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // إضافة تأثير الكتابة للعنوان
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // تطبيق تأثير الكتابة على العنوان
+        window.addEventListener('load', function() {
+            const title = document.querySelector('.error-title');
+            const originalText = title.textContent;
+            typeWriter(title, originalText, 150);
+        });
+    </script>
+</body>
+</html>

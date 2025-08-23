@@ -1,0 +1,367 @@
+name = "blue-badge-pwa"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[env.production]
+name = "blue-badge-pwa"
+route = "blue-badge-pwa.pages.dev/*"
+
+[env.staging]
+name = "blue-badge-pwa-staging"
+route = "blue-badge-pwa-staging.pages.dev/*"
+
+[build]
+command = "npm run build"
+cwd = "."
+
+[build.upload]
+format = "directory"
+
+[site]
+bucket = "./dist"
+entry-point = "."
+
+[env.production.vars]
+ENVIRONMENT = "production"
+APP_VERSION = "4.0.0"
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+APP_VERSION = "4.0.0-beta"
+
+# Functions (اختياري)
+[functions]
+directory = "functions"
+
+# KV Namespaces (اختياري)
+# [[kv_namespaces]]
+# binding = "APP_DATA"
+# id = "your-kv-namespace-id"
+# preview_id = "your-preview-kv-namespace-id"
+
+# Durable Objects (اختياري)
+# [[durable_objects.bindings]]
+# name = "APP_STATE"
+# class_name = "AppState"
+
+# R2 Storage (اختياري)
+# [[r2_buckets]]
+# binding = "APP_FILES"
+# bucket_name = "blue-badge-app-files"
+
+# Environment Variables
+[vars]
+APP_NAME = "التطبيق الخارق للعلامة الزرقاء"
+APP_DESCRIPTION = "تطبيق شامل ومتقدم لاستعادة حساب Google My Business والحصول على العلامة الزرقاء"
+APP_VERSION = "4.0.0"
+APP_AUTHOR = "Blue Badge Team"
+APP_LICENSE = "MIT"
+APP_REPOSITORY = "https://github.com/yourusername/blue-badge-pwa"
+APP_HOMEPAGE = "https://blue-badge-pwa.pages.dev"
+
+# PWA Settings
+PWA_NAME = "التطبيق الخارق للعلامة الزرقاء"
+PWA_SHORT_NAME = "Blue Badge App"
+PWA_DESCRIPTION = "تطبيق شامل ومتقدم لاستعادة حساب Google My Business والحصول على العلامة الزرقاء"
+PWA_START_URL = "/"
+PWA_DISPLAY = "standalone"
+PWA_BACKGROUND_COLOR = "#0f172a"
+PWA_THEME_COLOR = "#0f172a"
+PWA_ORIENTATION = "portrait-primary"
+PWA_SCOPE = "/"
+PWA_LANG = "ar"
+PWA_DIR = "rtl"
+
+# Feature Flags
+FEATURE_TEMP_MAIL = "true"
+FEATURE_DNS_CHECK = "true"
+FEATURE_WEBSITE_OPTIMIZE = "true"
+FEATURE_EMAIL_GENERATOR = "true"
+FEATURE_COMPLAINTS = "true"
+FEATURE_VERIFICATION = "true"
+FEATURE_MERCHANT_CENTER = "true"
+FEATURE_DOCUMENTS = "true"
+FEATURE_MONITORING = "true"
+FEATURE_PWA = "true"
+FEATURE_OFFLINE = "true"
+FEATURE_NOTIFICATIONS = "true"
+FEATURE_BACKGROUND_SYNC = "true"
+
+# Analytics (اختياري)
+# GOOGLE_ANALYTICS_ID = "G-XXXXXXXXXX"
+# CLOUDFLARE_ANALYTICS_TOKEN = "your-token"
+
+# Security Headers
+[[headers]]
+for = "/*"
+[headers.values]
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+X-XSS-Protection = "1; mode=block"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'none'; object-src 'none';"
+
+# Cache Control
+[[headers]]
+for = "*.js"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "*.css"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "*.png"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "*.jpg"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "*.svg"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "*.ico"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "*.woff"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "*.woff2"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "*.ttf"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "*.eot"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+# HTML and manifest files
+[[headers]]
+for = "*.html"
+[headers.values]
+Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+for = "manifest.json"
+[headers.values]
+Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+for = "sw.js"
+[headers.values]
+Cache-Control = "public, max-age=0, must-revalidate"
+
+# Redirects
+[[redirects]]
+from = "/home"
+to = "/"
+status = 301
+
+[[redirects]]
+from = "/index"
+to = "/"
+status = 301
+
+[[redirects]]
+from = "/setup"
+to = "/#setup"
+status = 301
+
+[[redirects]]
+from = "/temp-mail"
+to = "/#temp-mail"
+status = 301
+
+[[redirects]]
+from = "/dns-check"
+to = "/#dns-check"
+status = 301
+
+[[redirects]]
+from = "/website-optimize"
+to = "/#website-optimize"
+status = 301
+
+[[redirects]]
+from = "/email-generator"
+to = "/#email-generator"
+status = 301
+
+[[redirects]]
+from = "/complaints"
+to = "/#complaints"
+status = 301
+
+[[redirects]]
+from = "/verification"
+to = "/#verification"
+status = 301
+
+[[redirects]]
+from = "/merchant-center"
+to = "/#merchant-center"
+status = 301
+
+[[redirects]]
+from = "/documents"
+to = "/#documents"
+status = 301
+
+[[redirects]]
+from = "/monitoring"
+to = "/#monitoring"
+status = 301
+
+# Error Pages
+[env.production.pages]
+error_page = "404.html"
+
+[env.staging.pages]
+error_page = "404.html"
+
+# Custom Domains (اختياري)
+# [[env.production.routes]]
+# pattern = "bluebadge.com/*"
+# zone_name = "bluebadge.com"
+
+# [[env.production.routes]]
+# pattern = "www.bluebadge.com/*"
+# zone_name = "bluebadge.com"
+
+# Workers (اختياري)
+# [env.production.workers_dev]
+# binding = "APP_WORKER"
+# name = "blue-badge-app-worker"
+
+# Cron Triggers (اختياري)
+# [triggers]
+# crons = ["0 0 * * *", "0 12 * * *"]
+
+# Logs
+[log_filters]
+# Log all requests
+[[log_filters.rules]]
+level = "info"
+# Log errors
+[[log_filters.rules]]
+level = "error"
+# Log warnings
+[[log_filters.rules]]
+level = "warn"
+
+# Metrics
+[metrics]
+# Enable metrics collection
+enabled = true
+
+# Alerts (اختياري)
+# [alerts]
+# [[alerts.rules]]
+# name = "High Error Rate"
+# expression = "sum(rate(http_requests_total{status=~\"5..\"}[5m])) > 0.1"
+# for = "5m"
+# labels = {severity = "warning"}
+# annotations = {summary = "High error rate detected"}
+
+# Rate Limiting (اختياري)
+# [rate_limiting]
+# requests_per_minute = 1000
+# burst_size = 100
+
+# Geolocation (اختياري)
+# [geolocation]
+# default_country = "SA"
+# allowed_countries = ["SA", "AE", "EG", "KW", "BH", "OM", "QA", "JO", "LB", "SY", "IQ", "YE", "SD", "LY", "TN", "DZ", "MA"]
+
+# Performance
+[performance]
+# Enable Brotli compression
+brotli = true
+# Enable Gzip compression
+gzip = true
+# Enable HTTP/2
+http2 = true
+# Enable HTTP/3
+http3 = true
+# Enable QUIC
+quic = true
+
+# Security
+[security]
+# Enable HSTS
+hsts = true
+# HSTS max age in seconds (1 year)
+hsts_max_age = 31536000
+# Include subdomains
+hsts_include_subdomains = true
+# Preload HSTS
+hsts_preload = true
+
+# Enable TLS 1.3
+tls_1_3 = true
+# Enable TLS 1.2
+tls_1_2 = true
+# Disable TLS 1.1
+tls_1_1 = false
+# Disable TLS 1.0
+tls_1_0 = false
+
+# Cipher suites
+cipher_suites = ["TLS_AES_128_GCM_SHA256", "TLS_AES_256_GCM_SHA384", "TLS_CHACHA20_POLY1305_SHA256"]
+
+# OCSP Stapling
+ocsp_stapling = true
+
+# Certificate Transparency
+certificate_transparency = true
+
+# DNS
+[dns]
+# Enable DNSSEC
+dnssec = true
+# Enable DNS over HTTPS
+doh = true
+# Enable DNS over TLS
+dot = true
+
+# Monitoring
+[monitoring]
+# Enable real-time monitoring
+enabled = true
+# Health check endpoint
+health_check = "/health"
+# Health check interval
+health_check_interval = "30s"
+# Health check timeout
+health_check_timeout = "5s"
+# Health check retries
+health_check_retries = 3
+
+# Backup
+[backup]
+# Enable automatic backups
+enabled = true
+# Backup frequency
+frequency = "daily"
+# Backup retention
+retention = "30d"
+# Backup location
+location = "auto"

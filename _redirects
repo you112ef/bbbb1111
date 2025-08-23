@@ -1,0 +1,27 @@
+# Cloudflare Pages Redirects
+
+# SPA routing - redirect all routes to index.html
+/*    /index.html   200
+
+# Specific redirects
+/verification    /index.html   200
+/merchant-center    /index.html   200
+/documents    /index.html   200
+/monitoring    /index.html   200
+/temp-mail    /index.html   200
+/dns-checker    /index.html   200
+/website-optimizer    /index.html   200
+/email-generator    /index.html   200
+/complaint-generator    /index.html   200
+
+# PWA files
+/manifest.json    /manifest.json   200
+/sw.js    /sw.js   200
+/offline.html    /offline.html   200
+/404.html    /404.html   200
+
+# Security headers
+/security.txt    /.well-known/security.txt   200
+
+# Old Python files (redirect to new PWA)
+*.py    /index.html   301

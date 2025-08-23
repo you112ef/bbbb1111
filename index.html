@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔵 التطبيق الخارق للعلامة الزرقاء - Super Blue Badge App</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="تطبيق شامل ومتقدم لاستعادة حساب Google My Business والحصول على العلامة الزرقاء">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Blue Badge App">
+    
+    <!-- PWA Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180x180.png">
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/components.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🔵 التطبيق الخارق للعلامة الزرقاء</h1>
+                    <p>Super Blue Badge App</p>
+                </div>
+                <div class="header-actions">
+                    <button id="installBtn" class="btn btn-primary" style="display: none;">
+                        📱 تثبيت التطبيق
+                    </button>
+                    <button id="themeToggle" class="btn btn-secondary">
+                        🌙 تبديل المظهر
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="setup">
+                    ⚙️ الإعداد الأساسي
+                </button>
+                <button class="nav-tab" data-tab="temp-mail">
+                    📧 Temp Mail
+                </button>
+                <button class="nav-tab" data-tab="dns-check">
+                    🔍 فحص DNS
+                </button>
+                <button class="nav-tab" data-tab="website-optimize">
+                    🌐 تحسين الموقع
+                </button>
+                <button class="nav-tab" data-tab="email-generator">
+                    📧 إنشاء الإيميلات
+                </button>
+                <button class="nav-tab" data-tab="complaints">
+                    📝 الشكاوى
+                </button>
+                <button class="nav-tab" data-tab="verification">
+                    ✅ التوثيق
+                </button>
+                <button class="nav-tab" data-tab="merchant-center">
+                    🛒 Merchant Center
+                </button>
+                <button class="nav-tab" data-tab="documents">
+                    📄 توليد الوثائق
+                </button>
+                <button class="nav-tab" data-tab="monitoring">
+                    📊 المراقبة
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Setup Tab -->
+            <div id="setup" class="tab-content active">
+                <div class="card">
+                    <h2>⚙️ الإعداد الأساسي</h2>
+                    <form id="setupForm" class="form">
+                        <div class="form-group">
+                            <label for="country">الدولة:</label>
+                            <select id="country" name="country" required>
+                                <option value="">اختر الدولة</option>
+                                <option value="السعودية">السعودية</option>
+                                <option value="الإمارات">الإمارات</option>
+                                <option value="مصر">مصر</option>
+                                <option value="الكويت">الكويت</option>
+                                <option value="البحرين">البحرين</option>
+                                <option value="عمان">عمان</option>
+                                <option value="قطر">قطر</option>
+                                <option value="الأردن">الأردن</option>
+                                <option value="لبنان">لبنان</option>
+                                <option value="سوريا">سوريا</option>
+                                <option value="العراق">العراق</option>
+                                <option value="اليمن">اليمن</option>
+                                <option value="السودان">السودان</option>
+                                <option value="ليبيا">ليبيا</option>
+                                <option value="تونس">تونس</option>
+                                <option value="الجزائر">الجزائر</option>
+                                <option value="المغرب">المغرب</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="businessName">اسم النشاط التجاري:</label>
+                            <input type="text" id="businessName" name="businessName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="domain">النطاق:</label>
+                            <input type="text" id="domain" name="domain" placeholder="example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف:</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">العنوان:</label>
+                            <textarea id="address" name="address" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">
+                            💾 حفظ الإعدادات
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Temp Mail Tab -->
+            <div id="temp-mail" class="tab-content">
+                <div class="card">
+                    <h2>📧 Temp Mail</h2>
+                    <div class="temp-mail-controls">
+                        <button id="createTempMail" class="btn btn-primary">
+                            📧 إنشاء إيميل مؤقت
+                        </button>
+                        <button id="refreshMail" class="btn btn-secondary">
+                            🔄 تحديث الرسائل
+                        </button>
+                        <button id="clearMail" class="btn btn-danger">
+                            🗑️ مسح الرسائل
+                        </button>
+                    </div>
+                    
+                    <div class="temp-mail-info">
+                        <div class="mail-box">
+                            <h3>📬 صندوق البريد</h3>
+                            <div id="mailList" class="mail-list">
+                                <p class="no-mails">لا توجد رسائل بعد</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DNS Check Tab -->
+            <div id="dns-check" class="tab-content">
+                <div class="card">
+                    <h2>🔍 فحص DNS</h2>
+                    <div class="dns-controls">
+                        <input type="text" id="dnsDomain" placeholder="أدخل النطاق للفحص" class="form-input">
+                        <button id="checkDNS" class="btn btn-primary">🔍 فحص DNS</button>
+                    </div>
+                    
+                    <div id="dnsResults" class="dns-results">
+                        <p class="no-results">أدخل نطاقاً واضغط على فحص DNS</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Website Optimize Tab -->
+            <div id="website-optimize" class="tab-content">
+                <div class="card">
+                    <h2>🌐 تحسين الموقع</h2>
+                    <div class="optimize-controls">
+                        <input type="url" id="optimizeUrl" placeholder="أدخل رابط الموقع" class="form-input">
+                        <button id="optimizeWebsite" class="btn btn-primary">🚀 تحسين الموقع</button>
+                    </div>
+                    
+                    <div id="optimizeResults" class="optimize-results">
+                        <p class="no-results">أدخل رابط الموقع واضغط على تحسين</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Generator Tab -->
+            <div id="email-generator" class="tab-content">
+                <div class="card">
+                    <h2>📧 إنشاء الإيميلات</h2>
+                    <div class="email-controls">
+                        <select id="emailType" class="form-select">
+                            <option value="verification">إيميل توثيق</option>
+                            <option value="support">إيميل دعم</option>
+                            <option value="business">إيميل تجاري</option>
+                        </select>
+                        <button id="generateEmail" class="btn btn-primary">📝 إنشاء الإيميل</button>
+                    </div>
+                    
+                    <div id="emailResult" class="email-result">
+                        <p class="no-result">اختر نوع الإيميل واضغط على إنشاء</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complaints Tab -->
+            <div id="complaints" class="tab-content">
+                <div class="card">
+                    <h2>📝 الشكاوى</h2>
+                    <div class="complaint-controls">
+                        <select id="complaintType" class="form-select">
+                            <option value="google">شكوى Google</option>
+                            <option value="facebook">شكوى Facebook</option>
+                            <option value="instagram">شكوى Instagram</option>
+                        </select>
+                        <button id="generateComplaint" class="btn btn-primary">📝 إنشاء شكوى</button>
+                    </div>
+                    
+                    <div id="complaintResult" class="complaint-result">
+                        <p class="no-result">اختر نوع الشكوى واضغط على إنشاء</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verification Tab -->
+            <div id="verification" class="tab-content">
+                <div class="card">
+                    <h2>✅ التوثيق</h2>
+                    <div class="verification-steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <h3>إعداد الحساب</h3>
+                            <p>تأكد من صحة جميع المعلومات</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <h3>إنشاء الإيميلات</h3>
+                            <p>إنشاء إيميلات مؤقتة للتوثيق</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <h3>إرسال الطلب</h3>
+                            <p>إرسال طلب التوثيق</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <h3>متابعة الحالة</h3>
+                            <p>متابعة حالة الطلب</p>
+                        </div>
+                    </div>
+                    
+                    <button id="startVerification" class="btn btn-primary btn-large">
+                        🚀 بدء عملية التوثيق
+                    </button>
+                </div>
+            </div>
+
+            <!-- Merchant Center Tab -->
+            <div id="merchant-center" class="tab-content">
+                <div class="card">
+                    <h2>🛒 Merchant Center</h2>
+                    <div class="merchant-setup">
+                        <h3>إعداد Google Merchant Center</h3>
+                        <div class="setup-steps">
+                            <div class="setup-step">
+                                <input type="checkbox" id="step1">
+                                <label for="step1">إنشاء حساب Merchant Center</label>
+                            </div>
+                            <div class="setup-step">
+                                <input type="checkbox" id="step2">
+                                <label for="step2">إعداد معلومات المتجر</label>
+                            </div>
+                            <div class="setup-step">
+                                <input type="checkbox" id="step3">
+                                <label for="step3">إضافة المنتجات</label>
+                            </div>
+                            <div class="setup-step">
+                                <input type="checkbox" id="step4">
+                                <label for="step4">إعداد طرق الدفع والشحن</label>
+                            </div>
+                        </div>
+                        
+                        <button id="setupMerchant" class="btn btn-primary">
+                            🛒 إعداد Merchant Center
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Tab -->
+            <div id="documents" class="tab-content">
+                <div class="card">
+                    <h2>📄 توليد الوثائق</h2>
+                    <div class="document-types">
+                        <div class="doc-type">
+                            <h3>📋 وثائق الهوية</h3>
+                            <button class="btn btn-secondary">إنشاء</button>
+                        </div>
+                        <div class="doc-type">
+                            <h3>🏢 وثائق الشركة</h3>
+                            <button class="btn btn-secondary">إنشاء</button>
+                        </div>
+                        <div class="doc-type">
+                            <h3>📄 وثائق الموقع</h3>
+                            <button class="btn btn-secondary">إنشاء</button>
+                        </div>
+                        <div class="doc-type">
+                            <h3>📱 وثائق التواصل</h3>
+                            <button class="btn btn-secondary">إنشاء</button>
+                        </div>
+                    </div>
+                    
+                    <button id="generateAllDocs" class="btn btn-primary btn-large">
+                        📄 إنشاء جميع الوثائق
+                    </button>
+                </div>
+            </div>
+
+            <!-- Monitoring Tab -->
+            <div id="monitoring" class="tab-content">
+                <div class="card">
+                    <h2>📊 المراقبة</h2>
+                    <div class="monitoring-stats">
+                        <div class="stat-card">
+                            <h3>📧 الإيميلات</h3>
+                            <p class="stat-number" id="emailCount">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>🔍 فحوصات DNS</h3>
+                            <p class="stat-number" id="dnsCount">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>📝 الشكاوى</h3>
+                            <p class="stat-number" id="complaintCount">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>✅ التوثيق</h3>
+                            <p class="stat-number" id="verificationCount">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <h3>تقدم العملية</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p class="progress-text" id="progressText">0% مكتمل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 التطبيق الخارق للعلامة الزرقاء. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>جاري التحميل...</p>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/js/app.js"></script>
+    <script src="/js/tabs.js"></script>
+    <script src="/js/temp-mail.js"></script>
+    <script src="/js/dns-checker.js"></script>
+    <script src="/js/website-optimizer.js"></script>
+    <script src="/js/email-generator.js"></script>
+    <script src="/js/complaint-generator.js"></script>
+    <script src="/js/verification.js"></script>
+    <script src="/js/merchant-center.js"></script>
+    <script src="/js/documents.js"></script>
+    <script src="/js/monitoring.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

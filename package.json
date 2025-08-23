@@ -1,0 +1,233 @@
+{
+  "name": "blue-badge-pwa",
+  "version": "4.0.0",
+  "description": "التطبيق الخارق للعلامة الزرقاء - Progressive Web App",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "dev": "live-server --port=3000 --open=/",
+    "build": "npm run build:css && npm run build:js && npm run build:html",
+    "build:css": "postcss styles/main.css -o dist/styles/main.min.css && postcss styles/components.css -o dist/styles/components.min.css",
+    "build:js": "webpack --mode=production",
+    "build:html": "html-minifier --collapse-whitespace --remove-comments --remove-optional-tags --remove-redundant-attributes --remove-script-type-attributes --remove-tag-whitespace --use-short-doctype --minify-css true --minify-js true -o dist/index.html index.html",
+    "test": "jest",
+    "test:pwa": "lighthouse --output=html --output-path=./lighthouse-report.html --chrome-flags='--headless' http://localhost:3000",
+    "lint": "eslint js/**/*.js",
+    "lint:fix": "eslint js/**/*.js --fix",
+    "format": "prettier --write '**/*.{js,css,html,json,md}'",
+    "analyze": "webpack --mode=production --analyze",
+    "deploy": "npm run build && wrangler pages publish dist",
+    "deploy:cloudflare": "npm run build && wrangler pages publish dist --project-name=blue-badge-pwa",
+    "clean": "rimraf dist",
+    "prebuild": "npm run clean",
+    "postbuild": "echo 'Build completed successfully! 🎉'"
+  },
+  "keywords": [
+    "pwa",
+    "progressive-web-app",
+    "blue-badge",
+    "google-my-business",
+    "verification",
+    "arabic",
+    "cloudflare-pages",
+    "service-worker",
+    "web-app",
+    "business-tools"
+  ],
+  "author": {
+    "name": "Blue Badge Team",
+    "email": "support@bluebadge.com",
+    "url": "https://bluebadge.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/blue-badge-pwa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/blue-badge-pwa/issues"
+  },
+  "homepage": "https://blue-badge-pwa.pages.dev",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "dependencies": {
+    "core-js": "^3.32.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.22.0",
+    "@babel/preset-env": "^7.22.0",
+    "autoprefixer": "^10.4.14",
+    "babel-loader": "^9.1.0",
+    "css-loader": "^6.8.0",
+    "eslint": "^8.42.0",
+    "eslint-config-prettier": "^8.8.0",
+    "eslint-plugin-prettier": "^4.2.1",
+    "html-minifier": "^4.0.0",
+    "jest": "^29.5.0",
+    "live-server": "^1.2.2",
+    "lighthouse": "^11.2.0",
+    "postcss": "^8.4.24",
+    "postcss-cli": "^10.1.0",
+    "postcss-preset-env": "^8.3.0",
+    "prettier": "^2.8.8",
+    "rimraf": "^5.0.0",
+    "serve": "^14.2.0",
+    "style-loader": "^3.3.3",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.0",
+    "webpack-bundle-analyzer": "^4.8.0",
+    "wrangler": "^3.0.0"
+  },
+  "postcss": {
+    "plugins": [
+      "autoprefixer",
+      "postcss-preset-env"
+    ]
+  },
+  "eslintConfig": {
+    "env": {
+      "browser": true,
+      "es2021": true,
+      "node": true
+    },
+    "extends": [
+      "eslint:recommended",
+      "prettier"
+    ],
+    "parserOptions": {
+      "ecmaVersion": "latest",
+      "sourceType": "module"
+    },
+    "rules": {
+      "no-console": "warn",
+      "no-unused-vars": "warn",
+      "prefer-const": "error"
+    }
+  },
+  "prettier": {
+    "semi": true,
+    "trailingComma": "es5",
+    "singleQuote": true,
+    "printWidth": 80,
+    "tabWidth": 2,
+    "useTabs": false
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "setupFilesAfterEnv": ["<rootDir>/tests/setup.js"],
+    "collectCoverageFrom": [
+      "js/**/*.js",
+      "!js/**/*.test.js"
+    ]
+  },
+  "webpack": {
+    "entry": "./js/app.js",
+    "output": {
+      "filename": "js/[name].[contenthash].js",
+      "path": "./dist"
+    },
+    "module": {
+      "rules": [
+        {
+          "test": /\.js$/,
+          "exclude": /node_modules/,
+          "use": {
+            "loader": "babel-loader",
+            "options": {
+              "presets": ["@babel/preset-env"]
+            }
+          }
+        },
+        {
+          "test": /\.css$/,
+          "use": ["style-loader", "css-loader", "postcss-loader"]
+        }
+      ]
+    },
+    "optimization": {
+      "splitChunks": {
+        "chunks": "all"
+      }
+    }
+  },
+  "pwa": {
+    "name": "التطبيق الخارق للعلامة الزرقاء",
+    "short_name": "Blue Badge App",
+    "description": "تطبيق شامل ومتقدم لاستعادة حساب Google My Business والحصول على العلامة الزرقاء",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0f172a",
+    "theme_color": "#0f172a",
+    "icons": [
+      {
+        "src": "/icons/icon-72x72.png",
+        "sizes": "72x72",
+        "type": "image/png"
+      },
+      {
+        "src": "/icons/icon-96x96.png",
+        "sizes": "96x96",
+        "type": "image/png"
+      },
+      {
+        "src": "/icons/icon-128x128.png",
+        "sizes": "128x128",
+        "type": "image/png"
+      },
+      {
+        "src": "/icons/icon-144x144.png",
+        "sizes": "144x144",
+        "type": "image/png"
+      },
+      {
+        "src": "/icons/icon-152x152.png",
+        "sizes": "152x152",
+        "type": "image/png"
+      },
+      {
+        "src": "/icons/icon-192x192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "/icons/icon-384x384.png",
+        "sizes": "384x384",
+        "type": "image/png"
+      },
+      {
+        "src": "/icons/icon-512x512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ]
+  },
+  "cloudflare": {
+    "pages": {
+      "project_name": "blue-badge-pwa",
+      "account_id": "your-account-id",
+      "zone_id": "your-zone-id"
+    }
+  },
+  "files": [
+    "index.html",
+    "manifest.json",
+    "sw.js",
+    "styles/**/*",
+    "js/**/*",
+    "icons/**/*",
+    "screenshots/**/*"
+  ],
+  "directories": {
+    "dist": "dist",
+    "src": ".",
+    "test": "tests"
+  }
+}
