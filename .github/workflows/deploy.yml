@@ -1,0 +1,55 @@
+name: 🚀 النشر التلقائي - Cloudflare Pages
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '18'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 📥 استنساخ الكود
+        uses: actions/checkout@v4
+        
+      - name: 🔧 إعداد Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          
+      - name: 📦 تثبيت Wrangler CLI
+        run: npm install -g wrangler
+        
+      - name: 🔐 إعداد مفاتيح Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          
+      - name: 🚀 النشر إلى Cloudflare Pages
+        run: |
+          wrangler pages deploy . \
+            --project-name=bbbb1111 \
+            --branch=${{ github.ref_name }} \
+            --commit-dirty=true
+            
+      - name: ✅ تأكيد النشر
+        run: |
+          echo "🎉 تم النشر بنجاح!"
+          echo "🌐 رابط الموقع: https://bbbb1111.pages.dev"
+          echo "📅 تاريخ النشر: $(date)"
+          
+      - name: 📊 إرسال إشعار
+        if: success()
+        run: |
+          echo "✅ النشر التلقائي مكتمل بنجاح"
+          echo "🔗 Repository: ${{ github.repository }}"
+          echo "🔄 Branch: ${{ github.ref_name }}"
+          echo "👤 Author: ${{ github.actor }}"

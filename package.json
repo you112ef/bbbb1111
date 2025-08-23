@@ -1,0 +1,32 @@
+{
+  "name": "bbbb1111",
+  "version": "1.0.0",
+  "description": "التطبيق الخارق للعلامة الزرقاء - Super Blue Badge App",
+  "main": "super_blue_badge_app.py",
+  "scripts": {
+    "deploy": "wrangler pages deploy .",
+    "dev": "wrangler pages dev .",
+    "build": "echo 'No build step required for static site'",
+    "test": "echo 'No tests configured'"
+  },
+  "keywords": [
+    "google-my-business",
+    "blue-badge",
+    "python",
+    "cloudflare-pages",
+    "arabic"
+  ],
+  "author": "you112ef",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/you112ef/bbbb1111.git"
+  },
+  "homepage": "https://bbbb1111.pages.dev"
+}

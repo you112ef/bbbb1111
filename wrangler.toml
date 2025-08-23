@@ -1,0 +1,38 @@
+name = "bbbb1111"
+compatibility_date = "2024-08-23"
+compatibility_flags = ["nodejs_compat"]
+
+[site]
+bucket = "."
+
+[build]
+command = ""
+watch_dir = "."
+
+[env.production]
+name = "bbbb1111-production"
+
+[env.staging]
+name = "bbbb1111-staging"
+
+# إعدادات النشر التلقائي
+[triggers]
+crons = []
+
+# إعدادات الملفات
+[site.static]
+include = ["*.md", "*.py", "*.txt", "*.json"]
+exclude = [".git/*", "node_modules/*", "__pycache__/*", "*.pyc"]
+
+# إعدادات الأداء
+[site.optimization]
+minify = true
+bundle = false
+
+# إعدادات الأمان
+[site.security]
+headers = [
+  "X-Frame-Options: DENY",
+  "X-Content-Type-Options: nosniff",
+  "Referrer-Policy: strict-origin-when-cross-origin"
+]
