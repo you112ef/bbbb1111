@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://your-domain.com/sitemap.xml
+
+# Disallow admin areas (if any)
+Disallow: /admin/
+Disallow: /private/
+
+# Allow important files
+Allow: /manifest.json
+Allow: /sw.js
+Allow: /offline.html
+Allow: /404.html
+
+# Crawl delay
+Crawl-delay: 1
