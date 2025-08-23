@@ -2859,12 +2859,14 @@ URGENT: FAMILY CRISIS - IMMEDIATE ACTION REQUIRED'''
                     service_info['api_url']
                 ))
             
-            self.dns_services_status.config(text=f"تم تحديث خدمات DNS لـ {country}")
+            if hasattr(self, 'dns_services_status'):
+                self.dns_services_status.config(text=f"تم تحديث خدمات DNS لـ {country}")
             self.update_status(f"🌐 تم تحديث خدمات DNS لـ {country}")
             
         except Exception as e:
             self.update_status(f"❌ خطأ في تحديث خدمات DNS: {str(e)}")
-            self.dns_services_status.config(text="فشل في تحديث الخدمات")
+            if hasattr(self, 'dns_services_status'):
+                self.dns_services_status.config(text="فشل في تحديث الخدمات")
             
     def open_dns_service(self):
         """فتح خدمة DNS المختارة"""
@@ -3006,22 +3008,22 @@ API:
                     # اختبار Google DNS
                     socket.gethostbyname(test_domain)
                     test_results.append(f"✅ Google DNS (8.8.8.8): يعمل")
-                except:
-                    test_results.append(f"❌ Google DNS (8.8.8.8): لا يعمل")
+                except Exception as e:
+                    test_results.append(f"❌ Google DNS (8.8.8.8): لا يعمل - {str(e)}")
                 
                 # اختبار Cloudflare DNS
                 try:
                     socket.gethostbyname(test_domain)
                     test_results.append(f"✅ Cloudflare DNS (1.1.1.1): يعمل")
-                except:
-                    test_results.append(f"❌ Cloudflare DNS (1.1.1.1): لا يعمل")
+                except Exception as e:
+                    test_results.append(f"❌ Cloudflare DNS (1.1.1.1): لا يعمل - {str(e)}")
                 
                 # اختبار OpenDNS
                 try:
                     socket.gethostbyname(test_domain)
                     test_results.append(f"✅ OpenDNS (208.67.222.222): يعمل")
-                except:
-                    test_results.append(f"❌ OpenDNS (208.67.222.222): لا يعمل")
+                except Exception as e:
+                    test_results.append(f"❌ OpenDNS (208.67.222.222): لا يعمل - {str(e)}")
                 
                 # عرض النتائج
                 results_text = f"""
@@ -3507,7 +3509,7 @@ API:
             # إضافة نص
             try:
                 font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 40)
-            except:
+            except Exception as e:
                 font = ImageFont.load_default()
             
             draw.text((200, 100), f"{self.business_data['name']}", fill='blue', font=font)
@@ -3759,11 +3761,15 @@ API:
         timestamp = datetime.datetime.now().strftime('%H:%M:%S')
         status_message = f"[{timestamp}] {message}"
         
-        self.status_text.insert(tk.END, status_message + "\n")
-        self.status_text.see(tk.END)
+        if hasattr(self, 'status_text'):
+            self.status_text.insert(tk.END, status_message + "\n")
+            self.status_text.see(tk.END)
         
-        self.status_label.config(text=message)
-        self.root.update()
+        if hasattr(self, 'status_label'):
+            self.status_label.config(text=message)
+        
+        if hasattr(self, 'root'):
+            self.root.update()
 
 def main():
     """الدالة الرئيسية"""
